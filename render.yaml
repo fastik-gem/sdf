@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: telegram-weather-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    plan: free
+
+    # Переменные окружения — BOT_TOKEN и SELF_URL укажешь вручную в Render dashboard
+    envVars:
+      - key: BOT_TOKEN
+        sync: false          # Render попросит ввести вручную — так токен не попадёт в git
+
+      - key: SELF_URL
+        sync: false          # Вставишь URL своего сервиса после первого деплоя
+
+      - key: PYTHONUNBUFFERED
+        value: "1"
+
+    # Health check — Render будет проверять что бот жив
+    healthCheckPath: /health
